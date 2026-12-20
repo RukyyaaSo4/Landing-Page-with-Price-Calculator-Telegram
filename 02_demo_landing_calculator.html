@@ -1,0 +1,503 @@
+<!DOCTYPE html><html><head><style>html{font-family:'Google Sans Text Numerals','Google Sans Flex','Google Sans',sans-serif}button,input,select,textarea{font-family:inherit}</style></head><!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Detail — Преміум детейлінг та керамічний захист</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --success: #22c55e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0f2544 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.15rem; letter-spacing: 0.06em;
+      text-decoration: none; color: var(--text);
+    }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: grid; place-items: center; font-weight: 900; color: #04101d;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 11px; font-weight: 600; font-size: 0.95rem;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04111f;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(56, 189, 248, 0.38); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent); font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      line-height: 1.12; font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 1.45rem; color: var(--text); }
+    .stat span { font-size: 0.84rem; color: var(--muted); }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(22, 32, 56, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .hero-card .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+    .feature-list { list-style: none; display: grid; gap: 12px; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      font-size: 0.92rem;
+    }
+    .check {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+      display: grid; place-items: center; font-size: 0.8rem; font-weight: 800;
+    }
+
+    /* Calculator Section */
+    section { padding: 56px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .section-head p { color: var(--muted); }
+
+    .calc-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: start;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .panel-title { font-size: 1rem; font-weight: 700; margin-bottom: 14px; color: #e2e8f0; }
+
+    .car-classes {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px;
+    }
+    .class-btn {
+      padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02); color: var(--muted);
+      cursor: pointer; font-weight: 600; transition: all 0.18s; text-align: center;
+    }
+    .class-btn small { display: block; font-weight: 400; font-size: 0.78rem; margin-top: 3px; }
+    .class-btn.active {
+      border-color: var(--accent); color: var(--text);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .services-list { display: grid; gap: 12px; }
+    .service-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 16px; border-radius: 13px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02); cursor: pointer; transition: all 0.18s;
+    }
+    .service-item:hover { border-color: rgba(56, 189, 248, 0.4); }
+    .service-item.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .service-info strong { display: block; font-size: 0.96rem; }
+    .service-info span { font-size: 0.82rem; color: var(--muted); }
+    .service-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .price-tag { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
+    .toggle {
+      width: 44px; height: 24px; border-radius: 999px; background: #334155;
+      position: relative; transition: background 0.2s;
+    }
+    .toggle::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; border-radius: 50%; background: #fff;
+      transition: transform 0.2s;
+    }
+    .service-item.selected .toggle { background: var(--accent); }
+    .service-item.selected .toggle::after { transform: translateX(20px); }
+
+    /* Summary & Lead Form */
+    .summary-box { position: sticky; top: 92px; }
+    .total-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 16px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 18px;
+    }
+    .total-row span { color: var(--muted); font-size: 0.9rem; }
+    .total-price { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
+    .duration-note { font-size: 0.83rem; color: var(--muted); margin-bottom: 18px; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: #090f1d; color: var(--text);
+      font-size: 0.94rem; outline: none; transition: border-color 0.18s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+
+    .status-msg {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      font-size: 0.88rem; display: none;
+    }
+    .status-msg.success {
+      display: block; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac;
+    }
+    .status-msg.error {
+      display: block; background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.86rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .calc-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-icon">A</span>
+        APEX DETAIL
+      </a>
+      <ul class="nav-links">
+        <li><a href="#calculator">Калькулятор ціни</a></li>
+        <li><a href="#benefits">Переваги</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#calculator">Розрахувати вартість</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="pill">⚡ Демо-лендинг із миттєвою заявкою в Telegram</span>
+        <h1>Преміум детейлінг та <span>керамічний захист 9H</span></h1>
+        <p>
+          Повертаємо авто виставковий блиск і захищаємо кузов на роки.
+          Розрахуйте орієнтовну вартість послуг онлайн за 30 секунд — заявка миттєво надходить менеджеру.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#calculator">Відкрити калькулятор</a>
+          <a class="btn btn-outline" href="#benefits">Як працює інтеграція</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>100%</strong><span>Адаптивність під мобільні</span></div>
+          <div class="stat"><strong>&lt; 1 сек</strong><span>Швидкість завантаження</span></div>
+          <div class="stat"><strong>Webhook</strong><span>Пряма відправка в n8n / Telegram</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card" id="benefits">
+        <h3>Що входить у готове рішення</h3>
+        <p class="sub">Функціонал, який підвищує конверсію сайту в реальні заявки</p>
+        <ul class="feature-list">
+          <li>
+            <span class="check">✓</span>
+            <div><strong>Інтерактивний калькулятор</strong><br />Автоматичний перерахунок ціни та часу роботи залежно від класу авто й обраних послуг.</div>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <div><strong>Інтеграція з Telegram / n8n</strong><br />Заявка з переліком обраних послуг і підсумковою сумою миттєво летить у Telegram чи CRM.</div>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <div><strong>Безкоштовний швидкий хостинг</strong><br />Чистий HTML/CSS/JS без зайвих бібліотек — деплой на Vercel або Cloudflare Pages за 1 хвилину.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="section-head">
+        <h2>Інтерактивний калькулятор вартості</h2>
+        <p>Оберіть клас автомобіля та потрібні послуги — система автоматично сформує кошторис.</p>
+      </div>
+
+      <div class="calc-grid">
+        <div class="panel">
+          <div class="panel-title">1. Оберіть клас авто</div>
+          <div class="car-classes" id="carClasses">
+            <button type="button" class="class-btn active" data-mult="1" data-label="Седан / Хетчбек">
+              Седан<small>базовий тариф</small>
+            </button>
+            <button type="button" class="class-btn" data-mult="1.2" data-label="Кросовер / SUV">
+              Кросовер<small>+20% до бази</small>
+            </button>
+            <button type="button" class="class-btn" data-mult="1.35" data-label="Позашляховик / Мінівен">
+              Позашляховик<small>+35% до бази</small>
+            </button>
+          </div>
+
+          <div class="panel-title">2. Оберіть послуги</div>
+          <div class="services-list" id="servicesList">
+            <div class="service-item selected" data-name="Відновлювальне полірування кузова" data-price="6500" data-hours="6">
+              <div class="service-info">
+                <strong>Відновлювальне полірування кузова</strong>
+                <span>Видалення подряпин, голограм та повернення глибини кольору</span>
+              </div>
+              <div class="service-right">
+                <span class="price-tag">6 500 ₴</span>
+                <div class="toggle"></div>
+              </div>
+            </div>
+
+            <div class="service-item selected" data-name="Керамічний захист 9H (2 шари)" data-price="8000" data-hours="4">
+              <div class="service-info">
+                <strong>Керамічний захист 9H (2 шари)</strong>
+                <span>Гідрофобний ефект, захист від УФ та реагентів до 24 місяців</span>
+              </div>
+              <div class="service-right">
+                <span class="price-tag">8 000 ₴</span>
+                <div class="toggle"></div>
+              </div>
+            </div>
+
+            <div class="service-item" data-name="Детейлінг-хімчистка салону" data-price="4500" data-hours="5">
+              <div class="service-info">
+                <strong>Детейлінг-хімчистка салону</strong>
+                <span>Глибоке очищення шкіри, текстилю, пластику та озонування</span>
+              </div>
+              <div class="service-right">
+                <span class="price-tag">4 500 ₴</span>
+                <div class="toggle"></div>
+              </div>
+            </div>
+
+            <div class="service-item" data-name="Антигравійна плівка (зони ризику)" data-price="14000" data-hours="8">
+              <div class="service-info">
+                <strong>Антигравійна плівка (передня частина)</strong>
+                <span>Бампер, капот, крила, фари та дзеркала — поліуретан 200 мкм</span>
+              </div>
+              <div class="service-right">
+                <span class="price-tag">14 000 ₴</span>
+                <div class="toggle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel summary-box">
+          <div class="panel-title">Ваш розрахунок</div>
+          <div class="total-row">
+            <span>Орієнтовна сума:</span>
+            <div class="total-price" id="totalPrice">14 500 ₴</div>
+          </div>
+          <div class="duration-note" id="durationNote">Орієнтовний час виконання: ~10 год • Обрано послуг: 2</div>
+
+          <form id="leadForm">
+            <div class="form-group">
+              <label for="clientName">Ваше ім'я *</label>
+              <input id="clientName" type="text" placeholder="Олександр" required />
+            </div>
+            <div class="form-group">
+              <label for="clientPhone">Телефон або @Telegram *</label>
+              <input id="clientPhone" type="text" placeholder="+380 XX XXX XX XX" required />
+            </div>
+            <div class="form-group">
+              <label for="clientCar">Марка та модель авто (необов'язково)</label>
+              <input id="clientCar" type="text" placeholder="BMW X5 / Audi A4" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">
+              Забронювати розрахунок
+            </button>
+            <div class="status-msg" id="statusMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Apex Detail Demo • Готовий шаблон конверсійного лендингу з калькулятором та Webhook-інтеграцією
+    </div>
+  </footer>
+
+  <script>
+    // Вставте сюди ваш n8n Webhook URL для реальної відправки заявок у Telegram / Google Sheets:
+    const WEBHOOK_URL = "";
+
+    let currentMultiplier = 1;
+    let currentCarClass = "Седан / Хетчбек";
+
+    const classBtns = document.querySelectorAll(".class-btn");
+    const serviceItems = document.querySelectorAll(".service-item");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const durationNoteEl = document.getElementById("durationNote");
+    const leadForm = document.getElementById("leadForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function formatUAH(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₴";
+    }
+
+    function recalculate() {
+      let total = 0;
+      let hours = 0;
+      let count = 0;
+
+      serviceItems.forEach((item) => {
+        const basePrice = Number(item.dataset.price);
+        const adjusted = Math.round((basePrice * currentMultiplier) / 100) * 100;
+        item.querySelector(".price-tag").textContent = formatUAH(adjusted);
+
+        if (item.classList.contains("selected")) {
+          total += adjusted;
+          hours += Number(item.dataset.hours);
+          count += 1;
+        }
+      });
+
+      totalPriceEl.textContent = formatUAH(total);
+      durationNoteEl.textContent = count > 0
+        ? `Орієнтовний час виконання: ~${hours} год • Обрано послуг: ${count}`
+        : "Оберіть хоча б одну послугу для розрахунку";
+    }
+
+    classBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        classBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMultiplier = Number(btn.dataset.mult);
+        currentCarClass = btn.dataset.label;
+        recalculate();
+      });
+    });
+
+    serviceItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        item.classList.toggle("selected");
+        recalculate();
+      });
+    });
+
+    leadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const selectedServices = Array.from(serviceItems)
+        .filter((i) => i.classList.contains("selected"))
+        .map((i) => i.dataset.name);
+
+      const payload = {
+        name: document.getElementById("clientName").value.trim(),
+        phone: document.getElementById("clientPhone").value.trim(),
+        car_class: currentCarClass,
+        car_model: document.getElementById("clientCar").value.trim() || "Не вказано",
+        service: selectedServices.join(", ") || "Консультація",
+        budget: totalPriceEl.textContent,
+        message: `Клас авто: ${currentCarClass}. Обрані послуги: ${selectedServices.join(", ") || "Консультація"}`
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Відправляємо...";
+      statusMsg.className = "status-msg";
+
+      try {
+        if (WEBHOOK_URL) {
+          const res = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Webhook error");
+        } else {
+          await new Promise((r) => setTimeout(r, 450));
+          console.log("Demo Lead Payload:", payload);
+        }
+
+        statusMsg.textContent = `Дякуємо, ${payload.name}! Розрахунок (${payload.budget}) прийнято — менеджер зв'яжеться з вами найближчим часом.`;
+        statusMsg.className = "status-msg success";
+        leadForm.reset();
+      } catch (err) {
+        statusMsg.textContent = "Сталася помилка відправки. Перевірте WEBHOOK_URL або спробуйте ще раз.";
+        statusMsg.className = "status-msg error";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Забронювати розрахунок";
+      }
+    });
+
+    recalculate();
+  </script>
+</body>
+</html>
